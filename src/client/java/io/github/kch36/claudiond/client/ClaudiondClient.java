@@ -1,10 +1,43 @@
 package io.github.kch36.claudiond.client;
 
+import io.github.kch36.claudiond.Claudiond;
+import io.github.kch36.claudiond.OpenOraclePayload;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.KeyMapping;
 
 public class ClaudiondClient implements ClientModInitializer {
+	private static KeyMapping openOracleKey;
+
+	// 마지막으로 받은 신탁 (J 키로 다시 보기)
+	private static String lastTitle = "고요한 꿈";
+	private static String lastBody = "아직 내려온 신탁이 없다. 잠들어 신의 목소리를 기다리라.";
+
 	@Override
 	public void onInitializeClient() {
-		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
+		KeyMapping.Category category = KeyMapping.Category.register(Claudiond.id("oracle"));
+
+		openOracleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+				"key.claudiond.open_oracle",
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_J,
+				category));
+
+		// 서버에서 신탁 패킷을 받으면 저장하고 화면 열기
+		ClientPlayNetworking.registerGlobalReceiver(OpenOraclePayload.TYPE, (payload, context) -> {
+			lastTitle = payload.title();
+			lastBody = payload.body();
+			context.client().setScreenAndShow(new OracleScreen(lastTitle, lastBody));
+		});
+
+		// J 키: 마지막 신탁 다시 보기
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (openOracleKey.consumeClick()) {
+				client.setScreenAndShow(new OracleScreen(lastTitle, lastBody));
+			}
+		});
 	}
 }
