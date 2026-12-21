@@ -48,5 +48,55 @@
     "goal": "씨앗 심기",
     "oracle": "싸움만으로는 살 수 없느니라. 풀숲에서 씨앗을 찾아 땅에 묻으라. 자라는 것을 지켜보는 자만이 기다림을 배우리라.",
     "next": "2-1"
+  },
+  {
+    "id": "2-1",
+    "chapter": 2,
+    "title": "이방인의 손",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:adventure/trade" },
+    "goal": "주민과 거래하기",
+    "oracle": "너는 홀로가 아니니라. 강가 너머에 나를 잊은 백성이 산다. 그들에게 가서 손을 내밀고, 그들의 물건과 너의 노고를 바꾸어 보아라.",
+    "next": "2-2"
+  },
+  {
+    "id": "2-2",
+    "chapter": 2,
+    "title": "땅의 피",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:story/lava_bucket" },
+    "goal": "용암을 양동이에 담기",
+    "oracle": "땅 깊은 곳에는 붉게 끓는 피가 흐른다. 쇠 그릇에 그것을 담아 오라. 두려운 것을 다루는 법을 배우는 것이니라.",
+    "next": "2-3"
+  },
+  {
+    "id": "2-3",
+    "chapter": 2,
+    "title": "깊은 곳의 빛",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:story/mine_diamond" },
+    "goal": "다이아몬드 캐기",
+    "oracle": "더 깊이 내려가라. 어둠 속에서 하늘빛으로 빛나는 돌이 너를 기다린다. 그 빛은 신들의 눈물이 굳은 것이니라.",
+    "next": "2-4"
+  },
+  {
+    "id": "2-4",
+    "chapter": 2,
+    "title": "검은 문의 재료",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:story/form_obsidian" },
+    "goal": "흑요석 만들기",
+    "oracle": "끓는 피와 흐르는 물이 만나면 밤보다 검은 돌이 태어난다. 그 돌은 곧 다른 세계로 가는 문이 되리라.",
+    "next": "2-5"
+  },
+  {
+    "id": "2-5",
+    "chapter": 2,
+    "title": "말씀을 새긴 칼날",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:story/enchant_item" },
+    "goal": "마법부여대로 아이템에 마법부여하기",
+    "oracle": "나의 옛 말씀은 아직 책 속에 잠들어 있다. 그것을 깨워 너의 칼날에 새기라. 이제 불의 심연으로 갈 채비를 하라.",
+    "next": "3-1"
   }
 ]

@@ -4,8 +4,13 @@ import io.github.kch36.claudiond.Claudiond;
 import io.github.kch36.claudiond.OpenOraclePayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.StatType;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /** 신탁을 내리고, 완료를 판정하고, 다음 신탁으로 넘기는 규칙을 모아둔 곳이에요. */
 public final class OracleService {
@@ -74,12 +79,48 @@ public final class OracleService {
 				}
 				return player.getAdvancements().getOrStartProgress(advancement).isDone();
 			}
+			case "item_count" -> {
+				// 잠들 때 인벤토리에 그 아이템이 count개 이상 있는지
+				Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(condition.item()));
+				return countItem(player, item) >= Math.max(1, condition.count());
+			}
+			case "stat" -> {
+				// 바닐라 통계 (예: stat "minecraft:killed", target "minecraft:wither")
+				StatType<?> type = BuiltInRegistries.STAT_TYPE.getValue(Identifier.parse(condition.stat()));
+				if (type == null) {
+					Claudiond.LOGGER.warn("stat type not found: {}", condition.stat());
+					return false;
+				}
+				return statValue(player, type, Identifier.parse(condition.target())) >= Math.max(1, condition.count());
+			}
 			default -> {
-				// item_count, stat은 2장 이후에 필요해서 그때 만들 예정
-				Claudiond.LOGGER.warn("condition type not supported yet: {}", condition.type());
+				Claudiond.LOGGER.warn("unknown condition type: {}", condition.type());
 				return false;
 			}
 		}
+	}
+
+	/** 인벤토리 전체(핫바·갑옷·보조손 포함)에서 그 아이템 개수를 셈 */
+	private static int countItem(ServerPlayer player, Item item) {
+		Inventory inventory = player.getInventory();
+		int total = 0;
+		for (int i = 0; i < inventory.getContainerSize(); i++) {
+			ItemStack stack = inventory.getItem(i);
+			if (stack.getItem() == item) {
+				total += stack.getCount();
+			}
+		}
+		return total;
+	}
+
+	/** 통계 값 읽기. StatType마다 대상의 종류(엔티티, 아이템 등)가 달라서 제네릭으로 처리해요. */
+	private static <T> int statValue(ServerPlayer player, StatType<T> type, Identifier targetId) {
+		T target = type.getRegistry().getValue(targetId);
+		if (target == null) {
+			Claudiond.LOGGER.warn("stat target not found: {}", targetId);
+			return 0;
+		}
+		return player.getStats().getValue(type, target);
 	}
 
 	/** 신탁을 클라이언트로 보내요. popup이 true면 퀘스트지를 띄워요. */
