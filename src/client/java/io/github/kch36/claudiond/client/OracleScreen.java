@@ -22,6 +22,7 @@ public class OracleScreen extends Screen {
 
 	private static final int INK = 0xFF4A3420;       // 진한 갈색 잉크
 	private static final int INK_LIGHT = 0xFF7A5C3A; // 옅은 갈색
+	private static final int GOAL_INK = 0xFF6B2E1A;  // 목표 문구: 붉은빛 도는 갈색
 
 	private static final long OPEN_MS = 600;  // 펼치는 데 걸리는 시간
 	private static final long CLOSE_MS = 450; // 접는 데 걸리는 시간
@@ -49,6 +50,7 @@ public class OracleScreen extends Screen {
 
 	private final Component oracleTitle;
 	private final Component oracleBody;
+	private final Component oracleGoal; // 비어 있으면 목표 칸을 그리지 않음
 	private final boolean isNew; // 새로 받은 신탁이면 true (J 키로 다시 볼 때는 false)
 
 	private long openStart = -1;  // 펼치기 시작한 시각
@@ -56,10 +58,11 @@ public class OracleScreen extends Screen {
 	private float closeFrom = 1f; // 접기 시작할 때 펼쳐져 있던 정도
 	private Button acceptButton;
 
-	public OracleScreen(String title, String body, boolean isNew) {
+	public OracleScreen(String title, String body, String goal, boolean isNew) {
 		super(Component.literal("신탁"));
 		this.oracleTitle = Component.literal(title);
 		this.oracleBody = Component.literal(body);
+		this.oracleGoal = goal == null || goal.isBlank() ? null : Component.literal("목표: " + goal);
 		this.isNew = isNew;
 	}
 
@@ -128,6 +131,24 @@ public class OracleScreen extends Screen {
 			}
 			graphics.text(this.font, line, left + 24, lineY, INK, false);
 			lineY += this.font.lineHeight + 1;
+		}
+
+		// 4-2. 목표: 수락 버튼 바로 위에 짧은 구분선과 함께 (가운데 정렬)
+		if (oracleGoal != null) {
+			int goalBottom = top + PAPER_H - ROLL_H - BUTTON_H - 10; // 버튼 위 4픽셀
+			List<FormattedCharSequence> goalLines = this.font.split(oracleGoal, PAPER_W - 48);
+			int goalY = goalBottom - goalLines.size() * (this.font.lineHeight + 1);
+			if (goalY - 4 + 1 <= bottomRollY) {
+				graphics.fill(left + 70, goalY - 5, left + PAPER_W - 70, goalY - 4, INK_LIGHT);
+			}
+			for (FormattedCharSequence line : goalLines) {
+				if (goalY + this.font.lineHeight > bottomRollY) {
+					break;
+				}
+				int x = left + (PAPER_W - this.font.width(line)) / 2;
+				graphics.text(this.font, line, x, goalY, GOAL_INK, false);
+				goalY += this.font.lineHeight + 1;
+			}
 		}
 
 		// 5. 새 신탁 이펙트 (처음 받을 때만, 닫힐 때까지 계속)

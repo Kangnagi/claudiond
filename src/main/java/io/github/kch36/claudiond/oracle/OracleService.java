@@ -84,7 +84,7 @@ public final class OracleService {
 
 	/** 신탁을 클라이언트로 보내요. popup이 true면 퀘스트지를 띄워요. */
 	private static void send(ServerPlayer player, OracleDef def, boolean popup) {
-		ServerPlayNetworking.send(player, new OpenOraclePayload(def.title(), def.oracle(), popup));
+		ServerPlayNetworking.send(player, new OpenOraclePayload(def.title(), def.oracle(), def.goal() == null ? "" : def.goal(), popup));
 	}
 
 	private static String name(ServerPlayer player) {
