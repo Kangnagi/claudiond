@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1-1",
+    "chapter": 1,
+    "title": "최초의 계시",
+    "difficulty": 1,
+    "condition": { "type": "advancement", "id": "minecraft:adventure/sleep_in_bed" },
+    "goal": "침대를 만들고 잠들기",
+    "oracle": "깨어났느냐, 인간이여. 나는 클라우디온, 너의 꿈에만 닿는 목소리이니라. 밤은 너를 삼키려 하니, 양의 털로 잠자리를 엮고 눈을 감으라. 그때 다시 말하리라.",
+    "next": "1-2"
+  },
+  {
+    "id": "1-2",
+    "chapter": 1,
+    "title": "돌의 맹세",
+    "difficulty": 1,
+    "condition": { "type": "advancement", "id": "minecraft:story/upgrade_tools" },
+    "goal": "돌 곡괭이 만들기",
+    "oracle": "첫 밤을 견뎠구나. 허나 나무는 쉬이 부러지느니라. 땅을 파 돌을 얻고, 그 돌로 너의 도구를 벼리라.",
+    "next": "1-3"
+  },
+  {
+    "id": "1-3",
+    "chapter": 1,
+    "title": "불의 시련",
+    "difficulty": 1,
+    "condition": { "type": "advancement", "id": "minecraft:story/smelt_iron" },
+    "goal": "철괴 제련하기",
+    "oracle": "돌 아래에는 붉은 얼룩을 품은 돌이 잠들어 있다. 그것을 캐어 불 속에 넣으라. 불을 견딘 것만이 쇠가 되느니라.",
+    "next": "1-4"
+  },
+  {
+    "id": "1-4",
+    "chapter": 1,
+    "title": "강철의 옷",
+    "difficulty": 2,
+    "condition": { "type": "advancement", "id": "minecraft:story/obtain_armor" },
+    "goal": "철 갑옷 한 부위 입기",
+    "oracle": "밤의 것들이 너의 살을 노린다. 쇠로 옷을 지어 입으라. 나의 목소리를 지닌 자가 쉬이 쓰러져서는 아니 되느니라.",
+    "next": "1-5"
+  },
+  {
+    "id": "1-5",
+    "chapter": 1,
+    "title": "씨앗의 약속",
+    "difficulty": 1,
+    "condition": { "type": "advancement", "id": "minecraft:husbandry/plant_seed" },
+    "goal": "씨앗 심기",
+    "oracle": "싸움만으로는 살 수 없느니라. 풀숲에서 씨앗을 찾아 땅에 묻으라. 자라는 것을 지켜보는 자만이 기다림을 배우리라.",
+    "next": "2-1"
+  }
+]
