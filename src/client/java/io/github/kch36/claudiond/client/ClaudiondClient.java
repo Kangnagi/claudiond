@@ -22,6 +22,7 @@ public class ClaudiondClient implements ClientModInitializer {
 	}
 
 	@Override
+	@SuppressWarnings("resource") // Minecraft 객체는 게임이 관리하므로 닫을 필요 없음 (IntelliJ 오탐)
 	public void onInitializeClient() {
 		KeyMapping.Category category = KeyMapping.Category.register(Claudiond.id("oracle"));
 

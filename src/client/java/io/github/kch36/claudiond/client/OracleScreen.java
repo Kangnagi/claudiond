@@ -10,7 +10,9 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked // 마인크래프트 코드와 같은 null 규칙을 쓴다고 표시
 public class OracleScreen extends Screen {
 	private static final Identifier PAPER = Claudiond.id("textures/gui/oracle_paper.png");
 	private static final int PAPER_W = 192;
@@ -68,7 +70,7 @@ public class OracleScreen extends Screen {
 
 		// 수락 버튼: 종이 아래쪽 가운데
 		this.acceptButton = this.addRenderableWidget(
-				Button.builder(Component.literal("수락"), button -> this.onClose())
+				Button.builder(Component.literal("수락"), _ -> this.onClose())
 						.bounds(left + (PAPER_W - BUTTON_W) / 2, top + PAPER_H - ROLL_H - BUTTON_H - 6, BUTTON_W, BUTTON_H)
 						.build());
 		this.acceptButton.setVisible(false); // 다 펼쳐진 뒤에 보이게
@@ -273,12 +275,9 @@ public class OracleScreen extends Screen {
 		return (h & 0xFFFFFF) / (float) 0x1000000;
 	}
 
-	private static float frac(float v) {
-		return v - (float) Math.floor(v);
-	}
-
+	@SuppressWarnings("SameParameterValue") // 지금은 빨강이 늘 255지만 나중에 다른 색을 쓸 수 있게 남겨둠
 	private static int argb(int a, int r, int gr, int b) {
-		a = Math.max(0, Math.min(255, a));
+		a = Math.clamp(a, 0, 255);
 		return (a << 24) | (r << 16) | (gr << 8) | b;
 	}
 

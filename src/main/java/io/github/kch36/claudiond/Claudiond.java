@@ -1,5 +1,6 @@
 package io.github.kch36.claudiond;
 
+import io.github.kch36.claudiond.oracle.OracleBook;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -16,6 +17,9 @@ public class Claudiond implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// 메인 신탁 목록 읽기
+		OracleBook.load();
+
 		// 서버 → 클라이언트 패킷 등록
 		PayloadTypeRegistry.clientboundPlay().register(OpenOraclePayload.TYPE, OpenOraclePayload.CODEC);
 
@@ -24,11 +28,11 @@ public class Claudiond implements ModInitializer {
 				long timeOfDay = player.level().getDefaultClockTime() % 24000L;
 
 				if (timeOfDay < 12000L) {
-					ServerPlayNetworking.send(player, new OpenOraclePayload(
-							"최초의 계시",
-							"깨어났느냐, 인간이여. 나는 클라우디온, 너의 꿈에만 닿는 목소리이니라. "
-							+ "밤은 너를 삼키려 하니, 양의 털로 잠자리를 엮고 눈을 감으라."));
-					LOGGER.info("{} woke up in the morning -> oracle sent", player.getName().getString());
+					// (임시) 진행도 저장 전까지는 항상 첫 신탁을 보냄 → 4-2, 4-3에서 바뀜
+					OracleBook.first().ifPresent(def -> {
+						ServerPlayNetworking.send(player, new OpenOraclePayload(def.title(), def.oracle()));
+						LOGGER.info("{} woke up in the morning -> oracle {} sent", player.getName().getString(), def.id());
+					});
 				} else {
 					LOGGER.info("{} left bed at night (time={})", player.getName().getString(), timeOfDay);
 				}
