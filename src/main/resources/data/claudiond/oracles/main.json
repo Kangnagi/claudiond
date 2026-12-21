@@ -98,5 +98,175 @@
     "goal": "마법부여대로 아이템에 마법부여하기",
     "oracle": "나의 옛 말씀은 아직 책 속에 잠들어 있다. 그것을 깨워 너의 칼날에 새기라. 이제 불의 심연으로 갈 채비를 하라.",
     "next": "3-1"
+  },
+  {
+    "id": "3-1",
+    "chapter": 3,
+    "title": "심연의 문턱",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:story/enter_the_nether" },
+    "goal": "네더에 들어가기",
+    "oracle": "땅 아래에는 불로 된 세계가 있느니라. 검은 돌로 문을 세우고 불을 붙여 그 문턱을 넘으라. 그곳의 열기가 너를 시험하리라.",
+    "next": "3-2"
+  },
+  {
+    "id": "3-2",
+    "chapter": 3,
+    "title": "금빛 미끼",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:nether/distract_piglin" },
+    "goal": "금으로 피글린의 주의 끌기",
+    "oracle": "심연의 돼지 얼굴 무리는 금빛에 눈이 먼다. 금을 몸에 두르거나 던져 그들의 눈을 돌리라. 지혜로 싸움을 피하는 것도 힘이니라.",
+    "next": "3-3"
+  },
+  {
+    "id": "3-3",
+    "chapter": 3,
+    "title": "불꽃의 요새",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:nether/find_fortress" },
+    "goal": "네더 요새 찾기",
+    "oracle": "붉은 바다 너머 검은 벽돌로 쌓은 요새가 있다. 그곳의 복도에는 꺼지지 않는 불꽃의 혼이 떠돈다. 길을 찾아 그 문 앞에 서라.",
+    "next": "3-4"
+  },
+  {
+    "id": "3-4",
+    "chapter": 3,
+    "title": "타오르는 지팡이",
+    "difficulty": 4,
+    "condition": { "type": "item_count", "item": "minecraft:blaze_rod", "count": 6 },
+    "goal": "블레이즈 막대 6개 지니고 잠들기",
+    "oracle": "불꽃의 혼을 쓰러뜨리고 그들의 지팡이를 빼앗아 오라. 여섯 개를 품에 지니고 잠들라. 용의 눈을 밝힐 열쇠가 되리라.",
+    "next": "3-5"
+  },
+  {
+    "id": "3-5",
+    "chapter": 3,
+    "title": "연금의 첫걸음",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:nether/brew_potion" },
+    "goal": "양조기로 포션 만들기",
+    "oracle": "지팡이의 불로 끓이는 그릇을 만들라. 물과 풀과 가루를 섞어 너만의 약을 빚으라. 몸을 다스리는 자가 끝까지 살아남느니라.",
+    "next": "4-1"
+  },
+  {
+    "id": "4-1",
+    "chapter": 4,
+    "title": "사라지는 자들의 구슬",
+    "difficulty": 3,
+    "condition": { "type": "item_count", "item": "minecraft:ender_pearl", "count": 12 },
+    "goal": "엔더 진주 12개 지니고 잠들기",
+    "oracle": "밤에 홀연히 나타났다 사라지는 검은 자들이 있다. 그들은 끝의 세계에서 온 구슬을 품고 있느니라. 열두 개를 모아 품에 지니고 잠들라.",
+    "next": "4-2"
+  },
+  {
+    "id": "4-2",
+    "chapter": 4,
+    "title": "다이아몬드의 갑주",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:story/shiny_gear" },
+    "goal": "다이아몬드 갑옷 한 부위 입기",
+    "oracle": "용과 맞서려는 자에게 쇠는 너무 무르니라. 깊은 곳의 빛나는 돌로 갑주를 지어 입으라.",
+    "next": "4-3"
+  },
+  {
+    "id": "4-3",
+    "chapter": 4,
+    "title": "눈이 가리키는 곳",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:story/follow_ender_eye" },
+    "goal": "엔더의 눈을 따라 요새 찾기",
+    "oracle": "불꽃의 가루와 사라지는 자들의 구슬을 섞어라. 그 눈을 하늘로 던지면 나를 가둔 자의 문을 가리킬 것이니라.",
+    "next": "4-4"
+  },
+  {
+    "id": "4-4",
+    "chapter": 4,
+    "title": "끝으로 가는 문",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:story/enter_the_end" },
+    "goal": "엔드에 들어가기",
+    "oracle": "땅속 요새 깊은 곳에 빈 눈의 틀이 있다. 눈으로 그 틀을 채워 문을 열고, 끝의 세계로 걸어 들어가라. 돌아올 길은 용을 쓰러뜨린 뒤에야 열리리라.",
+    "next": "5-1"
+  },
+  {
+    "id": "5-1",
+    "chapter": 5,
+    "title": "목소리를 되찾는 날",
+    "difficulty": 5,
+    "condition": { "type": "advancement", "id": "minecraft:end/kill_dragon" },
+    "goal": "엔더 드래곤 처치",
+    "oracle": "내 목소리를 삼킨 자가 저 허공에 있다. 수정을 부수고 그의 날개를 꺾어라. 그가 떨어지는 날, 너는 꿈 밖에서도 내 목소리를 듣게 되리라.",
+    "next": "5-2"
+  },
+  {
+    "id": "5-2",
+    "chapter": 5,
+    "title": "용의 유산",
+    "difficulty": 3,
+    "condition": { "type": "advancement", "id": "minecraft:end/dragon_egg" },
+    "goal": "드래곤 알 얻기",
+    "oracle": "용은 쓰러졌으나 그 혼은 알 속에 남았느니라. 그 알을 거두어 너의 곁에 두라. 다시는 누구도 나를 잊게 하지 않도록.",
+    "next": "5-3"
+  },
+  {
+    "id": "5-3",
+    "chapter": 5,
+    "title": "끝 너머의 도시",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:end/find_end_city" },
+    "goal": "엔드 시티 찾기",
+    "oracle": "이제 나의 목소리가 조금 돌아왔구나. 끝의 섬들 너머에 보랏빛 탑이 서 있다. 그곳은 옛적 나를 섬기던 자들의 도시였느니라.",
+    "next": "5-4"
+  },
+  {
+    "id": "5-4",
+    "chapter": 5,
+    "title": "하늘의 날개",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:end/elytra" },
+    "goal": "겉날개 얻기",
+    "oracle": "도시의 끝, 하늘에 떠 있는 배 안에 날개가 잠들어 있다. 그것을 등에 지라. 이제 너는 땅에 묶인 자가 아니니라.",
+    "next": "6-1"
+  },
+  {
+    "id": "6-1",
+    "chapter": 6,
+    "title": "시든 자의 해골",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:nether/get_wither_skull" },
+    "goal": "위더 스켈레톤 해골 얻기",
+    "oracle": "용이 쓰러지자 오래 잠들었던 시든 왕이 꿈틀거린다. 그를 깨우려면 그를 따르던 자들의 해골이 필요하니라. 심연의 요새에서 검은 해골을 거두라.",
+    "next": "6-2"
+  },
+  {
+    "id": "6-2",
+    "chapter": 6,
+    "title": "시든 왕의 봉인",
+    "difficulty": 5,
+    "condition": { "type": "stat", "stat": "minecraft:killed", "target": "minecraft:wither", "count": 1 },
+    "goal": "위더 처치",
+    "oracle": "세 개의 해골과 영혼의 모래로 시든 왕을 불러내라. 그리고 그를 다시 영원한 잠으로 돌려보내라. 이것이 나의 마지막 시련이니라.",
+    "next": "6-3"
+  },
+  {
+    "id": "6-3",
+    "chapter": 6,
+    "title": "처음 켜진 불",
+    "difficulty": 4,
+    "condition": { "type": "advancement", "id": "minecraft:nether/create_beacon" },
+    "goal": "신호기 설치",
+    "oracle": "시든 왕이 남긴 별을 유리와 흑요석으로 감싸라. 그 불빛이 하늘로 오르는 순간, 나의 신전이 깨어나리라.",
+    "next": "6-4"
+  },
+  {
+    "id": "6-4",
+    "chapter": 6,
+    "title": "신전의 불꽃",
+    "difficulty": 5,
+    "condition": { "type": "advancement", "id": "minecraft:nether/create_full_beacon" },
+    "goal": "신호기 완전 가동 (4단 피라미드)",
+    "oracle": "인간이여, 이제 너는 내 목소리를 싣고 다니는 자이니라. 하늘까지 닿는 빛을 세워라. 그 빛이 있는 한 나는 다시 잊혀지지 않으리라.",
+    "next": ""
   }
 ]
