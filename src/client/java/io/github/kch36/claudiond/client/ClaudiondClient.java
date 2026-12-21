@@ -16,6 +16,9 @@ public class ClaudiondClient implements ClientModInitializer {
 	private static String lastTitle = "고요한 꿈";
 	private static String lastBody = "아직 내려온 신탁이 없다. 잠들어 신의 목소리를 기다리라.";
 
+	// 새 신탁을 받았는데 아직 못 띄웠으면 true
+	private static boolean pendingPopup = false;
+
 	/** 신탁 열기 키 (OracleScreen에서 J 키로 닫을 때 사용) */
 	static KeyMapping openOracleKey() {
 		return openOracleKey;
@@ -36,11 +39,19 @@ public class ClaudiondClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(OpenOraclePayload.TYPE, (payload, context) -> {
 			lastTitle = payload.title();
 			lastBody = payload.body();
-			context.client().setScreenAndShow(new OracleScreen(lastTitle, lastBody, true));
+			if (payload.popup()) {
+				pendingPopup = true; // 다른 화면(로딩, 침대 등)이 닫힌 뒤에 띄움
+			}
 		});
 
 		// J 키: 마지막 신탁 다시 보기
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			// 새 신탁: 월드에 들어와 있고 다른 화면이 없을 때 띄움
+			if (pendingPopup && client.player != null && client.gui.screen() == null) {
+				pendingPopup = false;
+				client.setScreenAndShow(new OracleScreen(lastTitle, lastBody, true));
+			}
+
 			while (openOracleKey.consumeClick()) {
 				client.setScreenAndShow(new OracleScreen(lastTitle, lastBody, false));
 			}
